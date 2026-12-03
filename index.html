@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>宇森行銷 Advocat｜廣告投放 × 行銷策略 × 數據分析</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="description" content="宇森行銷 Advocat — 為品牌領航的數位廣告工作室。廣告投放、行銷策略、數據分析，每一分預算都落在準確的軌道上。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100,30 C122,30 133,50 138,69 C144,90 158,104 158,133 C158,172 132,198 100,198 C68,198 42,172 42,133 C42,104 56,90 62,69 C67,50 78,30 100,30 Z' fill='%234D7745'/%3E%3Cpath d='M100,46 C116,46 124,61 128,77 C132,93 142,105 142,130 C142,163 123,183 100,183 C77,183 58,163 58,130 C58,105 68,93 72,77 C76,61 84,46 100,46 Z' fill='%23C3D89D'/%3E%3Ccircle cx='100' cy='132' r='32' fill='%231D2844'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -631,7 +633,7 @@
       </div>
       <div>
         <ul class="contact__list">
-          <li><span>Email</span><strong>mjkao1103@gmail.com</strong></li>
+          <li><span>Email</span><strong id="mailOut" data-u="mjkao1103" data-d="gmail.com">mjkao1103 [at] gmail.com</strong></li>
           <li><span>Instagram</span><strong>@advocat.29</strong></li>
           <li><span>LINE</span><button type="button" class="contact__line-trigger" id="footerLineBtn">加好友聯絡</button></li>
         </ul>
@@ -665,6 +667,16 @@
     navLinks.classList.remove('is-open');
     navToggle.setAttribute('aria-expanded', 'false');
   }));
+
+  // email anti-scrape: assembled in the browser so crawlers reading raw HTML don't see a full address
+  (function(){
+    const m = document.getElementById('mailOut');
+    if (!m) return;
+    const addr = m.dataset.u + '\u0040' + m.dataset.d;
+    const a = document.createElement('a');
+    a.href = 'mailto:' + addr; a.textContent = addr; a.style.color = 'inherit';
+    m.textContent = ''; m.appendChild(a);
+  })();
 
   // count-up animation for stat numbers ("數字動起來")
   function animateCount(el) {
