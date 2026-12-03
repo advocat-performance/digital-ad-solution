@@ -61,11 +61,13 @@
   .nav__brand{display:flex; align-items:center; gap:10px; text-decoration:none;}
   .nav__brand svg{width:30px; height:30px;}
   .nav__brand span{font-family:var(--font-zh); font-weight:700; font-size:18px; letter-spacing:.05em; color:var(--navy);}
-  .nav__links{display:flex; gap:32px; list-style:none; margin:0; padding:0;}
+  .nav__links{display:flex; align-items:center; gap:32px; list-style:none; margin:0; padding:0;}
+  .nav__links li{display:flex; align-items:center;}
   .nav__links a, .nav__links button{
-    text-decoration:none; font-size:16px; font-weight:500; color:var(--navy);
-    letter-spacing:.03em; position:relative; padding:4px 0;
+    text-decoration:none; font-size:16px; font-weight:500; line-height:1; color:var(--navy);
+    letter-spacing:.03em; position:relative; padding:4px 0; margin:0;
     background:none; border:none; cursor:pointer; font-family:var(--font-zh);
+    -webkit-appearance:none; appearance:none; vertical-align:middle;
   }
   .nav__links a::after, .nav__links button::after{
     content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px;
@@ -77,10 +79,11 @@
   @media (max-width:760px){
     .nav__links{
       position:fixed; top:60px; left:0; right:0; background:var(--white);
-      flex-direction:column; gap:0; border-bottom:1px solid var(--line);
+      flex-direction:column; align-items:stretch; gap:0; border-bottom:1px solid var(--line);
       max-height:0; overflow:hidden; transition:max-height .3s ease;
     }
     .nav__links.is-open{max-height:320px;}
+    .nav__links li{display:block;}
     .nav__links a, .nav__links button{display:block; width:100%; text-align:left; padding:16px 28px; border-top:1px solid var(--line);}
     .nav__toggle{display:block;}
   }
@@ -93,6 +96,22 @@
   }
   .hero__mark{width:104px; height:104px; margin:0 auto 36px; animation:float 6s ease-in-out infinite;}
   @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+  /* spark orbiting the pit (hero mark only) */
+  .hero__mark{overflow:visible;}
+  .spark-orbit ellipse{fill:none; stroke-linecap:round; --dur:3.4s;}
+  .spark-track{stroke:rgba(195,216,157,.16); stroke-width:1;}
+  .spark-trail{stroke:#E9F3D2;}
+  .spark-trail--3{stroke-width:2;   stroke-opacity:.22; stroke-dasharray:30 70; animation:sparkA var(--dur) linear infinite;}
+  .spark-trail--2{stroke-width:3;   stroke-opacity:.45; stroke-dasharray:18 82; animation:sparkB var(--dur) linear infinite;}
+  .spark-trail--1{stroke-width:4.5; stroke-opacity:.8;  stroke-dasharray:8 92;  animation:sparkC var(--dur) linear infinite;}
+  .spark-head{stroke:#FFFFFF; stroke-width:9; stroke-dasharray:.01 99.99;
+    animation:sparkD var(--dur) linear infinite; filter:drop-shadow(0 0 5px rgba(233,243,210,.95));}
+  @keyframes sparkA{from{stroke-dashoffset:0;}   to{stroke-dashoffset:-100;}}
+  @keyframes sparkB{from{stroke-dashoffset:-12;} to{stroke-dashoffset:-112;}}
+  @keyframes sparkC{from{stroke-dashoffset:-22;} to{stroke-dashoffset:-122;}}
+  @keyframes sparkD{from{stroke-dashoffset:-30;} to{stroke-dashoffset:-130;}}
+  @media (prefers-reduced-motion:reduce){.spark-trail,.spark-head{animation:none;}}
   .hero__eyebrow{
     font-family:var(--font-mono); font-size:14.5px; letter-spacing:.22em; text-transform:uppercase;
     color:#8FA0BF; margin:0 0 22px;
@@ -122,6 +141,10 @@
   }
   .hero__scroll-line{width:1px; height:34px; background:linear-gradient(#5A6E94, transparent); animation:scrolldrop 2s ease-in-out infinite;}
   @keyframes scrolldrop{0%{opacity:0; transform:scaleY(0); transform-origin:top;}40%{opacity:1; transform:scaleY(1); transform-origin:top;}100%{opacity:0; transform:scaleY(1); transform-origin:bottom;}}
+  @media (max-width:480px){
+    .hero{padding-left:20px; padding-right:20px;}
+    .hero h1{font-size:clamp(28px,8.4vw,34px);}
+  }
   @media (max-height:720px){
     .hero{padding-top:110px; padding-bottom:40px;}
     .hero__mark{margin-bottom:20px;}
@@ -136,7 +159,7 @@
     display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-bottom:56px;
   }
   @media (max-width:880px){.ring-grid{grid-template-columns:repeat(2,1fr);}}
-  @media (max-width:520px){.ring-grid{grid-template-columns:1fr;}}
+  @media (max-width:520px){.ring-grid{grid-template-columns:repeat(2,1fr); gap:30px 12px;} .ring-grid .ring-stat__svg{width:112px; height:112px;} .ring-stat__label{font-size:14px;} .media-row{gap:8px; margin-top:44px; padding-top:32px;}}
   .ring-stat{text-align:center;}
   .ring-stat__svg{width:140px; height:140px; margin:0 auto 18px;}
   .ring-stat__ring-bg{fill:none; stroke:var(--line); stroke-width:9;}
@@ -152,12 +175,17 @@
   }
   .ring-stat__label{font-size:15px; font-weight:700; color:var(--navy); margin-bottom:4px;}
   .ring-stat__sub{font-size:13px; color:var(--gray);}
-  .media-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px;}
-  .media-pill{
-    font-family:var(--font-mono); font-size:13.5px; letter-spacing:.03em; font-weight:500;
-    background:var(--navy); color:var(--white); padding:9px 18px; border-radius:999px;
+  .media-row{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:12px;
+    margin:64px auto 22px; padding-top:44px; border-top:1px solid var(--line);
   }
-  .overview__note{font-size:15.5px; color:var(--gray);}
+  .media-pill{
+    font-family:var(--font-mono); font-size:14px; letter-spacing:.03em; font-weight:500;
+    background:rgba(195,216,157,.38); color:var(--navy); border:1px solid var(--lgreen);
+    padding:10px 22px; border-radius:999px;
+  }
+  .overview__note{font-size:16.5px; color:var(--gray); text-align:center;}
+  @media (max-width:520px){.ring-stat__sub{font-size:11.5px; line-height:1.5;} .media-pill{font-size:12px; padding:8px 12px; letter-spacing:0;}}
 
   /* ---------- SERVICES ---------- */
   .services{background:var(--bg);}
@@ -291,7 +319,31 @@
 </nav>
 
 <header class="hero" id="top">
-  <svg class="hero__mark" viewBox="0 0 200 200"><path d="M100,30 C122,30 133,50 138,69 C144,90 158,104 158,133 C158,172 132,198 100,198 C68,198 42,172 42,133 C42,104 56,90 62,69 C67,50 78,30 100,30 Z" fill="#4D7745"/><path d="M100,46 C116,46 124,61 128,77 C132,93 142,105 142,130 C142,163 123,183 100,183 C77,183 58,163 58,130 C58,105 68,93 72,77 C76,61 84,46 100,46 Z" fill="#C3D89D"/><circle cx="100" cy="132" r="32" fill="#1D2844"/></svg>
+  <svg class="hero__mark" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="orbitBack"><rect x="-20" y="-20" width="240" height="152"/></clipPath>
+    <clipPath id="orbitFront"><rect x="-20" y="132" width="240" height="120"/></clipPath>
+  </defs>
+  <g class="spark-orbit spark-orbit--back" transform="rotate(-18 100 132)">
+    <g clip-path="url(#orbitBack)">
+      <ellipse class="spark-track" cx="100" cy="132" rx="70" ry="21" pathLength="100"/>
+      <ellipse class="spark-trail spark-trail--3" cx="100" cy="132" rx="70" ry="21" pathLength="100"/>
+      <ellipse class="spark-trail spark-trail--2" cx="100" cy="132" rx="70" ry="21" pathLength="100"/>
+      <ellipse class="spark-trail spark-trail--1" cx="100" cy="132" rx="70" ry="21" pathLength="100"/>
+      <ellipse class="spark-head" cx="100" cy="132" rx="70" ry="21" pathLength="100"/>
+    </g>
+  </g>
+  <path d="M100,30 C122,30 133,50 138,69 C144,90 158,104 158,133 C158,172 132,198 100,198 C68,198 42,172 42,133 C42,104 56,90 62,69 C67,50 78,30 100,30 Z" fill="#4D7745"/><path d="M100,46 C116,46 124,61 128,77 C132,93 142,105 142,130 C142,163 123,183 100,183 C77,183 58,163 58,130 C58,105 68,93 72,77 C76,61 84,46 100,46 Z" fill="#C3D89D"/><circle cx="100" cy="132" r="32" fill="#1D2844"/>
+  <g class="spark-orbit spark-orbit--front" transform="rotate(-18 100 132)">
+    <g clip-path="url(#orbitFront)">
+      <ellipse class="spark-track" cx="100" cy="132" rx="70" ry="21" pathLength="100"/>
+      <ellipse class="spark-trail spark-trail--3" cx="100" cy="132" rx="70" ry="21" pathLength="100"/>
+      <ellipse class="spark-trail spark-trail--2" cx="100" cy="132" rx="70" ry="21" pathLength="100"/>
+      <ellipse class="spark-trail spark-trail--1" cx="100" cy="132" rx="70" ry="21" pathLength="100"/>
+      <ellipse class="spark-head" cx="100" cy="132" rx="70" ry="21" pathLength="100"/>
+    </g>
+  </g>
+</svg>
   <p class="hero__eyebrow">ADVOCAT ・ 宇森行銷</p>
   <h1 class="scale-in">每一分預算<br>都落在準確的軌道上</h1>
   <p class="hero__sub">廣告投放 ・ 行銷策略 ・ 數據分析</p>
@@ -448,7 +500,7 @@
       </div>
       <div>
         <div class="case-row__results">
-          <div><div class="case-row__result-num">ROAS 18</div><div class="case-row__result-label">整體投報</div></div>
+          <div><div class="case-row__result-num">18</div><div class="case-row__result-label">ROAS 整體投報</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+27%</div><div class="case-row__result-label">進站流量</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+23%</div><div class="case-row__result-label">業績成長</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+26%</div><div class="case-row__result-label">新增會員</div></div>
@@ -466,16 +518,17 @@
           </svg>
         </div>
         <p class="case-row__label">Case 02・Accessories EC</p>
-        <h3 class="case-row__title">飾品電商（台灣・香港）</h3>
+        <h3 class="case-row__title">飾品電商</h3>
         <div class="case-row__meta">
           <div>產業<strong>飾品</strong></div>
           <div>受眾<strong>25–55 歲女性</strong></div>
+          <div>市場<strong>台灣・香港</strong></div>
         </div>
         <p class="case-row__story">透過流量分層策略與跨媒體整合投放，並依產品線、分類進一步分眾投遞，達成 16% 業績成長，同時帶來 ROAS 6 以上的表現。</p>
       </div>
       <div>
         <div class="case-row__results">
-          <div><div class="case-row__result-num">ROAS 6</div><div class="case-row__result-label">整體投報</div></div>
+          <div><div class="case-row__result-num">6</div><div class="case-row__result-label">ROAS 整體投報</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+21%</div><div class="case-row__result-label">訂單量</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+16%</div><div class="case-row__result-label">業績成長</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+51%</div><div class="case-row__result-label">新增會員</div></div>
@@ -528,7 +581,7 @@
       </div>
       <div>
         <div class="case-row__results">
-          <div><div class="case-row__result-num">ROAS 5</div><div class="case-row__result-label">整體投報</div></div>
+          <div><div class="case-row__result-num">5</div><div class="case-row__result-label">ROAS 整體投報</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+21%</div><div class="case-row__result-label">進站流量</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+62%</div><div class="case-row__result-label">業績成長</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+21%</div><div class="case-row__result-label">客單價提升</div></div>
@@ -546,16 +599,17 @@
           </svg>
         </div>
         <p class="case-row__label">Case 05・Cross-Border EC</p>
-        <h3 class="case-row__title">跨境女裝電商（馬來西亞・新加坡）</h3>
+        <h3 class="case-row__title">跨境女裝電商</h3>
         <div class="case-row__meta">
           <div>產業<strong>女性服飾</strong></div>
           <div>受眾<strong>20–55 歲女性</strong></div>
+          <div>市場<strong>馬來西亞・新加坡</strong></div>
         </div>
         <p class="case-row__story">以語言與市場切分預算小量測試，驗證成效後加碼英文市場，並以雙語關鍵字擴大搜尋版面觸及，逐步拓展至新加坡市場，帶動業績成長 30%，官網訂單成長 33%。</p>
       </div>
       <div>
         <div class="case-row__results">
-          <div><div class="case-row__result-num">ROAS 5</div><div class="case-row__result-label">整體投報</div></div>
+          <div><div class="case-row__result-num">5</div><div class="case-row__result-label">ROAS 整體投報</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+14%</div><div class="case-row__result-label">新會員成長</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+30%</div><div class="case-row__result-label">業績成長</div></div>
           <div><div class="case-row__result-num case-row__result-num--accent">+33%</div><div class="case-row__result-label">官網訂單</div></div>
