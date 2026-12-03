@@ -87,7 +87,7 @@
 
   /* ---------- HERO ---------- */
   .hero{
-    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
     text-align:center; background:var(--navy); color:var(--white);
     padding:140px 28px 80px; position:relative; overflow:hidden;
   }
@@ -122,6 +122,12 @@
   }
   .hero__scroll-line{width:1px; height:34px; background:linear-gradient(#5A6E94, transparent); animation:scrolldrop 2s ease-in-out infinite;}
   @keyframes scrolldrop{0%{opacity:0; transform:scaleY(0); transform-origin:top;}40%{opacity:1; transform:scaleY(1); transform-origin:top;}100%{opacity:0; transform:scaleY(1); transform-origin:bottom;}}
+  @media (max-height:720px){
+    .hero{padding-top:110px; padding-bottom:40px;}
+    .hero__mark{margin-bottom:20px;}
+    .hero__cta{margin-top:30px;}
+    .hero__scroll{display:none;}
+  }
 
   /* ---------- OVERVIEW ---------- */
   .section-head{margin-bottom:52px;}
@@ -308,7 +314,7 @@
           <circle class="ring-stat__flesh" cx="60" cy="60" r="42"/>
           <circle class="ring-stat__ring-bg" cx="60" cy="60" r="52"/>
           <circle class="ring-stat__ring" cx="60" cy="60" r="52" style="--offset:75"/>
-          <text x="60" y="66" text-anchor="middle" class="ring-stat__num">7+</text>
+          <text x="60" y="66" text-anchor="middle" class="ring-stat__num">9+</text>
         </svg>
         <div class="ring-stat__label">年數位廣告經驗</div>
       </div>
