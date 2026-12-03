@@ -242,8 +242,8 @@
 
   /* ---------- CONTACT ---------- */
   .contact{background:var(--navy); color:var(--white);}
-  .contact__grid{display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:stretch;}
-  @media (max-width:760px){.contact__grid{grid-template-columns:1fr; gap:36px;}}
+  .contact__grid{display:grid; grid-template-columns:1.2fr .85fr; gap:80px; align-items:stretch;}
+  @media (max-width:960px){.contact__grid{grid-template-columns:1fr; gap:36px;}}
   .contact h2{
     font-family:var(--font-en); color:var(--white); font-size:clamp(34px,4.8vw,48px);
     font-weight:700; letter-spacing:.02em; margin-bottom:34px;
@@ -255,7 +255,7 @@
     display:flex; align-items:center; flex:1 1 0; gap:36px; padding:22px 0; border-bottom:1px solid rgba(255,255,255,.14); font-size:20px;
   }
   .contact__list span{width:96px; flex:0 0 auto; color:#8FA0BF; font-size:14px;}
-  @media (max-width:520px){.contact__list li{gap:20px; font-size:18px; padding:18px 0;} .contact__list span{width:78px;}}
+  @media (max-width:520px){.contact__list li{flex-direction:column; align-items:center; text-align:center; gap:6px; font-size:19px; padding:20px 0;} .contact__list span{width:auto;}}
   .contact__list strong{font-weight:700;}
   .contact__line-trigger{
     background:none; border:none; padding:0; margin:0; font-family:var(--font-zh);
@@ -264,16 +264,14 @@
     transition:text-decoration-color .2s ease;
   }
   .contact__line-trigger:hover{text-decoration-color:var(--white);}
-  .contact__brand{display:flex; flex-direction:row; align-items:center; gap:36px; padding:28px 36px; border:1px solid rgba(255,255,255,.14); border-radius:20px;}
+  .contact__brand{display:flex; flex-direction:row; align-items:center; gap:28px; padding:28px 30px; border:1px solid rgba(255,255,255,.14); border-radius:20px;}
   @media (max-width:760px){.contact__brand{gap:22px; padding:22px;}}
   @media (max-width:520px){.contact__brand{flex-direction:column; align-items:center; text-align:center;} .contact__card{width:130px;}}
-  .contact__card{width:150px; height:auto; flex:none; display:block; overflow:visible;}
+  .contact__card{width:132px; height:auto; flex:none; display:block; overflow:visible;}
   @media (max-width:760px){.contact__card{width:112px;}}
   .contact__brand-name{font-size:23px; font-weight:700; letter-spacing:.06em;}
   .contact__brand-tag{font-family:var(--font-mono); font-size:14px; color:var(--lgreen); letter-spacing:.03em;}
-  .m-br{display:none;}
-  @media (max-width:520px){.m-br{display:inline;} .d-comma{display:none;}}
-  .contact__brand-line{font-size:16px; color:#A9B7D0; max-width:26em; line-height:1.9; margin:0;}
+  .contact__brand-line{font-size:15px; color:#A9B7D0; line-height:1.9; margin:0;}
   .footer-bar{
     border-top:1px solid rgba(255,255,255,.12); margin-top:64px; padding-top:24px;
     display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
@@ -631,7 +629,7 @@
   
     <text x="90" y="242" font-family="'Space Grotesk',sans-serif" font-weight="400" font-size="33" letter-spacing=".5" fill="#DDE5F2">Advocat</text>
   </svg>
-        <p class="contact__brand-line">為品牌領航的數位廣告工作室<br>廣告投放、行銷策略、數據分析<span class="d-comma">，</span><br class="m-br">讓每一分預算都落在準確的軌道上。</p>
+        <p class="contact__brand-line">為品牌領航的數位廣告工作室<br>廣告投放、行銷策略、數據分析<br>讓每一分預算都落在準確的軌道上。</p>
       </div>
       <div class="contact__right">
         <ul class="contact__list">
