@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宇森行銷 Advocat｜廣告投放 × 行銷策略 × 數據分析</title>
+<meta name="description" content="宇森行銷 Advocat — 為品牌領航的數位廣告工作室。廣告投放、行銷策略、數據分析，每一分預算都落在準確的軌道上。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100,30 C122,30 133,50 138,69 C144,90 158,104 158,133 C158,172 132,198 100,198 C68,198 42,172 42,133 C42,104 56,90 62,69 C67,50 78,30 100,30 Z' fill='%234D7745'/%3E%3Cpath d='M100,46 C116,46 124,61 128,77 C132,93 142,105 142,130 C142,163 123,183 100,183 C77,183 58,163 58,130 C58,105 68,93 72,77 C76,61 84,46 100,46 Z' fill='%23C3D89D'/%3E%3Ccircle cx='100' cy='132' r='32' fill='%231D2844'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1D2844; --navy-soft:#2A3658; --green:#4D7745; --lgreen:#C3D89D;
+    --bg:#F2F3EF; --white:#FFFFFF; --gray:#5A6478; --line:#E0E3DC;
+    --font-zh:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif;
+    --font-en:'Space Grotesk',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--white); color:var(--navy);
+    font-family:var(--font-zh); line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:var(--font-mono); font-size:13.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--green); font-weight:500; margin:0 0 14px;
+  }
+  .eyebrow--onnavy{color:var(--lgreen);}
+  h1,h2,h3{margin:0; font-family:var(--font-zh); color:var(--navy);}
+  .section{padding:120px 0;}
+  .section--tight{padding:100px 0;}
+  @media (max-width:880px){
+    .section{padding:80px 0;}
+    .section--tight{padding:64px 0;}
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    *{animation:none !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(255,255,255,.86); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav__inner{
+    max-width:var(--maxw); margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav__brand{display:flex; align-items:center; gap:10px; text-decoration:none;}
+  .nav__brand svg{width:30px; height:30px;}
+  .nav__brand span{font-family:var(--font-zh); font-weight:700; font-size:18px; letter-spacing:.05em; color:var(--navy);}
+  .nav__links{display:flex; gap:32px; list-style:none; margin:0; padding:0;}
+  .nav__links a, .nav__links button{
+    text-decoration:none; font-size:16px; font-weight:500; color:var(--navy);
+    letter-spacing:.03em; position:relative; padding:4px 0;
+    background:none; border:none; cursor:pointer; font-family:var(--font-zh);
+  }
+  .nav__links a::after, .nav__links button::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px;
+    background:var(--green); transition:width .25s ease;
+  }
+  .nav__links a:hover::after, .nav__links button:hover::after{width:100%;}
+  .nav__toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav__toggle span{display:block; width:22px; height:2px; background:var(--navy); margin:5px 0; transition:transform .25s ease, opacity .25s ease;}
+  @media (max-width:760px){
+    .nav__links{
+      position:fixed; top:60px; left:0; right:0; background:var(--white);
+      flex-direction:column; gap:0; border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .3s ease;
+    }
+    .nav__links.is-open{max-height:320px;}
+    .nav__links a, .nav__links button{display:block; width:100%; text-align:left; padding:16px 28px; border-top:1px solid var(--line);}
+    .nav__toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; background:var(--navy); color:var(--white);
+    padding:140px 28px 80px; position:relative; overflow:hidden;
+  }
+  .hero__mark{width:104px; height:104px; margin:0 auto 36px; animation:float 6s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .hero__eyebrow{
+    font-family:var(--font-mono); font-size:14.5px; letter-spacing:.22em; text-transform:uppercase;
+    color:#8FA0BF; margin:0 0 22px;
+  }
+  .hero h1{
+    font-size:clamp(38px,6vw,66px); font-weight:900; line-height:1.32; color:var(--white);
+    max-width:16.5em; margin:0 auto;
+  }
+  .hero__sub{
+    margin:26px auto 0; max-width:560px; font-size:18px; color:var(--lgreen);
+    font-family:var(--font-mono); letter-spacing:.04em;
+  }
+  .hero__cta{display:flex; gap:16px; justify-content:center; margin-top:44px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-zh); font-weight:700; font-size:16.5px; letter-spacing:.03em;
+    padding:14px 28px; border-radius:999px; text-decoration:none; display:inline-block;
+    transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .btn--primary{background:var(--green); color:var(--white);}
+  .btn--primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(77,119,69,.35);}
+  .btn--ghost{background:transparent; color:var(--white); border:1.5px solid rgba(255,255,255,.35);}
+  .btn--ghost:hover{border-color:var(--white); transform:translateY(-2px);}
+  .hero__scroll{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:10px; letter-spacing:.2em; color:#5A6E94;
+  }
+  .hero__scroll-line{width:1px; height:34px; background:linear-gradient(#5A6E94, transparent); animation:scrolldrop 2s ease-in-out infinite;}
+  @keyframes scrolldrop{0%{opacity:0; transform:scaleY(0); transform-origin:top;}40%{opacity:1; transform:scaleY(1); transform-origin:top;}100%{opacity:0; transform:scaleY(1); transform-origin:bottom;}}
+
+  /* ---------- OVERVIEW ---------- */
+  .section-head{margin-bottom:52px;}
+  .section-head h2{font-size:clamp(30px,3.8vw,40px); font-weight:700;}
+  .ring-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-bottom:56px;
+  }
+  @media (max-width:880px){.ring-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.ring-grid{grid-template-columns:1fr;}}
+  .ring-stat{text-align:center;}
+  .ring-stat__svg{width:140px; height:140px; margin:0 auto 18px;}
+  .ring-stat__ring-bg{fill:none; stroke:var(--line); stroke-width:9;}
+  .ring-stat__ring{
+    fill:none; stroke:var(--green); stroke-width:9; stroke-linecap:round;
+    transform:rotate(-90deg); transform-origin:60px 60px;
+    stroke-dasharray:326; stroke-dashoffset:326; transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1);
+  }
+  .ring-stat.is-visible .ring-stat__ring{stroke-dashoffset:var(--offset);}
+  .ring-stat__flesh{fill:var(--lgreen); opacity:.55;}
+  .ring-stat__num{
+    font-family:var(--font-mono); font-weight:600; font-size:25px; fill:var(--navy);
+  }
+  .ring-stat__label{font-size:15px; font-weight:700; color:var(--navy); margin-bottom:4px;}
+  .ring-stat__sub{font-size:13px; color:var(--gray);}
+  .media-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px;}
+  .media-pill{
+    font-family:var(--font-mono); font-size:13.5px; letter-spacing:.03em; font-weight:500;
+    background:var(--navy); color:var(--white); padding:9px 18px; border-radius:999px;
+  }
+  .overview__note{font-size:15.5px; color:var(--gray);}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--bg);}
+  .service-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  @media (max-width:700px){.service-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--white); border:1px solid var(--line); border-radius:20px; padding:34px 32px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .service-card:hover{transform:translateY(-4px); box-shadow:0 18px 36px rgba(29,40,68,.09); border-color:transparent;}
+  .service-card__icon{
+    width:56px; height:56px; border-radius:50%; background:var(--lgreen);
+    display:flex; align-items:center; justify-content:center; margin-bottom:22px;
+  }
+  .service-card__icon svg{width:26px; height:26px;}
+  .service-card__head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+  .service-card h3{font-size:21px; font-weight:700; margin:0; color:var(--navy);}
+  .service-card__tag{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.05em; color:var(--green); text-transform:uppercase;}
+  .service-card p{font-size:15.5px; color:var(--gray); margin:0; line-height:1.7;}
+
+  /* ---------- CASES ---------- */
+  .case-card{
+    background:var(--white); border:1px solid var(--line); border-radius:20px;
+    padding:38px 36px; margin-bottom:22px;
+    display:grid; grid-template-columns:1fr 1.1fr; gap:44px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .case-card:last-child{margin-bottom:0;}
+  .case-card:hover{transform:translateY(-4px); box-shadow:0 18px 36px rgba(29,40,68,.09); border-color:transparent;}
+  @media (max-width:860px){.case-card{grid-template-columns:1fr; gap:26px; padding:30px 26px;}}
+  .case-card > div:nth-child(2){align-self:center;}
+  @media (max-width:860px){.case-card > div:nth-child(2){align-self:start;}}
+  .case-row__icon{
+    width:52px; height:52px; border-radius:50%; background:var(--lgreen);
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  }
+  .case-row__icon svg{width:24px; height:24px;}
+  .case-row__label{font-family:var(--font-mono); font-size:13.5px; letter-spacing:.12em; color:var(--green); text-transform:uppercase; margin-bottom:10px;}
+  .case-row__title{font-size:28px; font-weight:700; margin-bottom:18px;}
+  .case-row__meta{display:flex; flex-wrap:wrap; gap:10px 22px; margin-bottom:18px;}
+  .case-row__meta div{font-size:14.5px; color:var(--gray);}
+  .case-row__meta strong{display:block; font-size:16px; color:var(--navy); font-weight:700; margin-top:2px;}
+  .case-row__story{font-size:15.5px; color:var(--gray); line-height:1.85; max-width:42em; margin:0;}
+  .case-row__results{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:24px 18px; align-content:start;
+  }
+  .case-row__result-num{font-family:var(--font-mono); font-weight:700; font-size:32px; color:var(--navy);}
+  .case-row__result-num--accent{color:var(--green);}
+  .case-row__result-label{font-size:13.5px; color:var(--gray); margin-top:3px;}
+
+  /* ---------- APPROACH ---------- */
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--navy); color:var(--white);}
+  .contact__grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;}
+  @media (max-width:760px){.contact__grid{grid-template-columns:1fr; gap:40px;}}
+  .contact h2{
+    font-family:var(--font-en); color:var(--white); font-size:clamp(34px,4.8vw,48px);
+    font-weight:700; letter-spacing:.02em; margin-bottom:34px;
+  }
+  .contact__list{list-style:none; margin:0 0 40px; padding:0;}
+  .contact__list li{
+    display:flex; gap:22px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.12); font-size:17px;
+  }
+  .contact__list li:first-child{padding-top:0;}
+  .contact__list span{width:88px; flex:0 0 auto; color:#8FA0BF; font-size:14.5px; padding-top:2px;}
+  .contact__list strong{font-weight:700;}
+  .contact__line-trigger{
+    background:none; border:none; padding:0; margin:0; font-family:var(--font-zh);
+    font-weight:700; font-size:inherit; color:var(--white); cursor:pointer;
+    text-decoration:underline; text-decoration-color:rgba(255,255,255,.35); text-underline-offset:3px;
+    transition:text-decoration-color .2s ease;
+  }
+  .contact__line-trigger:hover{text-decoration-color:var(--white);}
+  .contact__brand{display:flex; flex-direction:column; gap:14px;}
+  .contact__brand svg{width:64px; height:64px;}
+  .contact__brand-name{font-size:23px; font-weight:700; letter-spacing:.06em;}
+  .contact__brand-tag{font-family:var(--font-mono); font-size:14px; color:var(--lgreen); letter-spacing:.03em;}
+  .contact__brand-line{font-size:15px; color:#8FA0BF; max-width:26em; line-height:1.7;}
+  .footer-bar{
+    border-top:1px solid rgba(255,255,255,.12); margin-top:64px; padding-top:24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:var(--font-mono); font-size:12.5px; color:#5A6E94; letter-spacing:.05em;
+  }
+
+  /* ---------- headline scale-in ("文字放大") ---------- */
+  .scale-in{
+    opacity:0; transform:scale(.82);
+    transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .scale-in.is-visible{opacity:1; transform:scale(1);}
+  @media (prefers-reduced-motion:reduce){.scale-in{opacity:1; transform:none; transition:none;}}
+
+  /* ---------- QR modal ---------- */
+  .qr-modal{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; visibility:hidden; opacity:0; transition:opacity .25s ease, visibility 0s linear .25s;}
+  .qr-modal.is-open{visibility:visible; opacity:1; transition:opacity .25s ease;}
+  .qr-modal__backdrop{position:absolute; inset:0; background:rgba(29,40,68,.72); backdrop-filter:blur(3px);}
+  .qr-modal__box{
+    position:relative; background:var(--white); border-radius:20px; padding:36px 34px 30px;
+    max-width:320px; width:88%; text-align:center; box-shadow:0 24px 60px rgba(29,40,68,.35);
+    transform:scale(.9); transition:transform .25s ease;
+  }
+  .qr-modal.is-open .qr-modal__box{transform:scale(1);}
+  .qr-modal__close{
+    position:absolute; top:12px; right:14px; background:none; border:none; font-size:22px; line-height:1;
+    color:var(--gray); cursor:pointer; padding:6px;
+  }
+  .qr-modal__img{width:180px; height:180px; margin:0 auto 18px; border-radius:10px;}
+  .qr-modal__caption{font-size:14.5px; color:var(--gray); line-height:1.6; margin:0;}
+  .qr-modal__caption b{display:block; color:var(--navy); font-size:17px; margin-bottom:4px;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__brand">
+      <svg viewBox="0 0 200 200"><path d="M100,30 C122,30 133,50 138,69 C144,90 158,104 158,133 C158,172 132,198 100,198 C68,198 42,172 42,133 C42,104 56,90 62,69 C67,50 78,30 100,30 Z" fill="#4D7745"/><path d="M100,46 C116,46 124,61 128,77 C132,93 142,105 142,130 C142,163 123,183 100,183 C77,183 58,163 58,130 C58,105 68,93 72,77 C76,61 84,46 100,46 Z" fill="#C3D89D"/><circle cx="100" cy="132" r="32" fill="#1D2844"/></svg>
+      <span>宇森行銷</span>
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#overview">總覽</a></li>
+      <li><a href="#services">服務</a></li>
+      <li><a href="#cases">案例</a></li>
+      <li><button type="button" id="navContactBtn">聯絡</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="hero__mark" viewBox="0 0 200 200"><path d="M100,30 C122,30 133,50 138,69 C144,90 158,104 158,133 C158,172 132,198 100,198 C68,198 42,172 42,133 C42,104 56,90 62,69 C67,50 78,30 100,30 Z" fill="#4D7745"/><path d="M100,46 C116,46 124,61 128,77 C132,93 142,105 142,130 C142,163 123,183 100,183 C77,183 58,163 58,130 C58,105 68,93 72,77 C76,61 84,46 100,46 Z" fill="#C3D89D"/><circle cx="100" cy="132" r="32" fill="#1D2844"/></svg>
+  <p class="hero__eyebrow">ADVOCAT ・ 宇森行銷</p>
+  <h1 class="scale-in">每一分預算<br>都落在準確的軌道上</h1>
+  <p class="hero__sub">廣告投放 ・ 行銷策略 ・ 數據分析</p>
+  <div class="hero__cta">
+    <a href="#cases" class="btn btn--primary">看案例成果</a>
+    <button type="button" class="btn btn--ghost" id="bookBtn">預約諮詢</button>
+  </div>
+  <div class="hero__scroll"><span>SCROLL</span><span class="hero__scroll-line"></span></div>
+</header>
+
+<section class="section section--tight" id="overview">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">OVERVIEW</p>
+      <h2 class="scale-in">服務實績</h2>
+    </div>
+    <div class="ring-grid">
+      <div class="ring-stat reveal">
+        <svg class="ring-stat__svg" viewBox="0 0 120 120">
+          <circle class="ring-stat__flesh" cx="60" cy="60" r="42"/>
+          <circle class="ring-stat__ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-stat__ring" cx="60" cy="60" r="52" style="--offset:75"/>
+          <text x="60" y="66" text-anchor="middle" class="ring-stat__num">7+</text>
+        </svg>
+        <div class="ring-stat__label">年數位廣告經驗</div>
+      </div>
+      <div class="ring-stat reveal">
+        <svg class="ring-stat__svg" viewBox="0 0 120 120">
+          <circle class="ring-stat__flesh" cx="60" cy="60" r="42"/>
+          <circle class="ring-stat__ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-stat__ring" cx="60" cy="60" r="52" style="--offset:75"/>
+          <text x="60" y="66" text-anchor="middle" class="ring-stat__num">4</text>
+        </svg>
+        <div class="ring-stat__label">個操作市場</div>
+        <div class="ring-stat__sub">台灣・香港・馬來西亞・新加坡</div>
+      </div>
+      <div class="ring-stat reveal">
+        <svg class="ring-stat__svg" viewBox="0 0 120 120">
+          <circle class="ring-stat__flesh" cx="60" cy="60" r="42"/>
+          <circle class="ring-stat__ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-stat__ring" cx="60" cy="60" r="52" style="--offset:75"/>
+          <text x="60" y="66" text-anchor="middle" class="ring-stat__num" style="font-size:20px;">250萬+</text>
+        </svg>
+        <div class="ring-stat__label">單一帳戶月預算規模</div>
+      </div>
+      <div class="ring-stat reveal">
+        <svg class="ring-stat__svg" viewBox="0 0 120 120">
+          <circle class="ring-stat__flesh" cx="60" cy="60" r="42"/>
+          <circle class="ring-stat__ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-stat__ring" cx="60" cy="60" r="52" style="--offset:75"/>
+          <text x="60" y="66" text-anchor="middle" class="ring-stat__num" style="font-size:21px;">5–18</text>
+        </svg>
+        <div class="ring-stat__label">案例 ROAS 區間</div>
+      </div>
+    </div>
+    <div class="media-row reveal">
+      <span class="media-pill">Meta Ads</span>
+      <span class="media-pill">Google Ads</span>
+      <span class="media-pill">LINE Ads</span>
+    </div>
+    <p class="overview__note reveal">每一分預算，都有假設、驗證與數據佐證。</p>
+  </div>
+</section>
+
+<section class="section section--tight services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">SERVICES</p>
+      <h2 class="scale-in">從投放到策略，一站完成</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="service-grid reveal">
+      <div class="service-card">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D2844" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11v2a2 2 0 0 0 2 2h1l4 4V5L6 9H5a2 2 0 0 0-2 2z"/>
+            <path d="M15.5 8.5a4 4 0 0 1 0 7"/>
+            <path d="M18.5 5.5a8 8 0 0 1 0 13"/>
+          </svg>
+        </div>
+        <div class="service-card__head">
+          <h3>廣告投放代操</h3>
+          <span class="service-card__tag">Ad Management</span>
+        </div>
+        <p>Google Ads・Meta Ads・LINE Ads 跨媒體規劃與執行，從開戶、架構到日常操盤一站完成。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D2844" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3,17 9,11 13,15 21,7"/>
+            <polyline points="15,7 21,7 21,13"/>
+          </svg>
+        </div>
+        <div class="service-card__head">
+          <h3>成效優化</h3>
+          <span class="service-card__tag">Optimization</span>
+        </div>
+        <p>素材測試框架、受眾策略與預算配置，以數據驗證持續拉高 ROAS 與轉換率。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D2844" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="12" width="4" height="8" rx="1"/>
+            <rect x="10" y="7" width="4" height="13" rx="1"/>
+            <rect x="16.5" y="3.5" width="4" height="16.5" rx="1"/>
+          </svg>
+        </div>
+        <div class="service-card__head">
+          <h3>數據追蹤建置</h3>
+          <span class="service-card__tag">Tracking Setup</span>
+        </div>
+        <p>GA4・GTM 追蹤架構規劃與 Looker Studio 報表建置，讓每一筆轉換都可被歸因。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D2844" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M15 9l-2 4.5-4.5 2L10.5 11 15 9z"/>
+          </svg>
+        </div>
+        <div class="service-card__head">
+          <h3>行銷策略顧問</h3>
+          <span class="service-card__tag">Strategy</span>
+        </div>
+        <p>漏斗設計、市場驗證與跨渠道整合規劃，為品牌找出最有效益的成長路徑。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cases">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">CASE STUDIES</p>
+      <h2 class="scale-in">精選案例</h2>
+    </div>
+
+    <div class="case-card reveal">
+      <div>
+        <div class="case-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D2844" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12l8-7 8 7"/>
+            <path d="M6 10.5V20a1 1 0 0 0 1 1h4v-6h2v6h4a1 1 0 0 0 1-1v-9.5"/>
+          </svg>
+        </div>
+        <p class="case-row__label">Case 01・Homeware EC</p>
+        <h3 class="case-row__title">居家用品電商</h3>
+        <div class="case-row__meta">
+          <div>產業<strong>居家用品</strong></div>
+          <div>受眾<strong>20–55 歲男女</strong></div>
+        </div>
+        <p class="case-row__story">依導流、導購目標拆分不同媒體角色，除了擴大新客觸及，也透過名單與 LINE 回收自有數據做再行銷，新舊客佈局讓整體成效持續循環，帶來穩定成長。</p>
+      </div>
+      <div>
+        <div class="case-row__results">
+          <div><div class="case-row__result-num">ROAS 18</div><div class="case-row__result-label">整體投報</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+27%</div><div class="case-row__result-label">進站流量</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+23%</div><div class="case-row__result-label">業績成長</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+26%</div><div class="case-row__result-label">新增會員</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <div>
+        <div class="case-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D2844" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8l4-5h8l4 5-8 13z"/>
+            <path d="M4 8h16"/>
+            <path d="M9.5 3l-1.5 5 4 13 4-13-1.5-5"/>
+          </svg>
+        </div>
+        <p class="case-row__label">Case 02・Accessories EC</p>
+        <h3 class="case-row__title">飾品電商（台灣・香港）</h3>
+        <div class="case-row__meta">
+          <div>產業<strong>飾品</strong></div>
+          <div>受眾<strong>25–55 歲女性</strong></div>
+        </div>
+        <p class="case-row__story">透過流量分層策略與跨媒體整合投放，並依產品線、分類進一步分眾投遞，達成 16% 業績成長，同時帶來 ROAS 6 以上的表現。</p>
+      </div>
+      <div>
+        <div class="case-row__results">
+          <div><div class="case-row__result-num">ROAS 6</div><div class="case-row__result-label">整體投報</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+21%</div><div class="case-row__result-label">訂單量</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+16%</div><div class="case-row__result-label">業績成長</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+51%</div><div class="case-row__result-label">新增會員</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <div>
+        <div class="case-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D2844" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2v7a1.5 1.5 0 0 0 3 0V2"/>
+            <path d="M7.5 9v13"/>
+            <path d="M16.5 2c-1.5 0-2.5 1.8-2.5 4.5S15 11 16.5 11 19 9.2 19 6.5 18 2 16.5 2z"/>
+            <path d="M16.5 11v11"/>
+          </svg>
+        </div>
+        <p class="case-row__label">Case 03・F&amp;B Platform</p>
+        <h3 class="case-row__title">餐飲廣告</h3>
+        <div class="case-row__meta">
+          <div>產業<strong>餐飲・訂位平台</strong></div>
+          <div>受眾<strong>美食愛好者</strong></div>
+        </div>
+        <p class="case-row__story">依地理位置、餐飲類型、客單價等條件分眾投遞，並透過雙媒體鎖定地理範圍，帶動在地消費者完成訂位，三個月內將轉換成本降低 70%。</p>
+      </div>
+      <div>
+        <div class="case-row__results">
+          <div><div class="case-row__result-num">150%↑</div><div class="case-row__result-label">中菜餐廳・總訂單</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">250%↑</div><div class="case-row__result-label">連鎖美式・廣告訂位</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <div>
+        <div class="case-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D2844" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="12" rx="1.5"/>
+            <line x1="8" y1="20" x2="16" y2="20"/>
+            <line x1="12" y1="16" x2="12" y2="20"/>
+          </svg>
+        </div>
+        <p class="case-row__label">Case 04・Technology EC</p>
+        <h3 class="case-row__title">3C 家電電商</h3>
+        <div class="case-row__meta">
+          <div>產業<strong>3C 用品・家電</strong></div>
+          <div>受眾<strong>20–55 歲男女</strong></div>
+        </div>
+        <p class="case-row__story">依品項拆分興趣受眾，熱銷商品獨立設定目錄再行銷，並透過影音導流、關鍵字與購物廣告建立完整收單漏斗，帶動業績成長 62%，客單價同步提升 21%。</p>
+      </div>
+      <div>
+        <div class="case-row__results">
+          <div><div class="case-row__result-num">ROAS 5</div><div class="case-row__result-label">整體投報</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+21%</div><div class="case-row__result-label">進站流量</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+62%</div><div class="case-row__result-label">業績成長</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+21%</div><div class="case-row__result-label">客單價提升</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <div>
+        <div class="case-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D2844" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <ellipse cx="12" cy="12" rx="4" ry="9"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+          </svg>
+        </div>
+        <p class="case-row__label">Case 05・Cross-Border EC</p>
+        <h3 class="case-row__title">跨境女裝電商（馬來西亞・新加坡）</h3>
+        <div class="case-row__meta">
+          <div>產業<strong>女性服飾</strong></div>
+          <div>受眾<strong>20–55 歲女性</strong></div>
+        </div>
+        <p class="case-row__story">以語言與市場切分預算小量測試，驗證成效後加碼英文市場，並以雙語關鍵字擴大搜尋版面觸及，逐步拓展至新加坡市場，帶動業績成長 30%，官網訂單成長 33%。</p>
+      </div>
+      <div>
+        <div class="case-row__results">
+          <div><div class="case-row__result-num">ROAS 5</div><div class="case-row__result-label">整體投報</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+14%</div><div class="case-row__result-label">新會員成長</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+30%</div><div class="case-row__result-label">業績成長</div></div>
+          <div><div class="case-row__result-num case-row__result-num--accent">+33%</div><div class="case-row__result-label">官網訂單</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="section contact" id="contact">
+  <div class="wrap">
+    <h2 class="scale-in">LET'S TALK DATA.</h2>
+    <div class="contact__grid reveal">
+      <div class="contact__brand">
+        <svg viewBox="0 0 200 200"><path d="M100,30 C122,30 133,50 138,69 C144,90 158,104 158,133 C158,172 132,198 100,198 C68,198 42,172 42,133 C42,104 56,90 62,69 C67,50 78,30 100,30 Z" fill="#4D7745"/><path d="M100,46 C116,46 124,61 128,77 C132,93 142,105 142,130 C142,163 123,183 100,183 C77,183 58,163 58,130 C58,105 68,93 72,77 C76,61 84,46 100,46 Z" fill="#C3D89D"/><circle cx="100" cy="132" r="32" fill="#1D2844"/></svg>
+        <div class="contact__brand-name">宇森行銷</div>
+        <div class="contact__brand-tag">ADVOCAT</div>
+        <p class="contact__brand-line">為品牌領航的數位廣告工作室<br>廣告投放、行銷策略、數據分析，讓每一分預算都落在準確的軌道上。</p>
+      </div>
+      <div>
+        <ul class="contact__list">
+          <li><span>Email</span><strong>mjkao1103@gmail.com</strong></li>
+          <li><span>Instagram</span><strong>@advocat.29</strong></li>
+          <li><span>LINE</span><button type="button" class="contact__line-trigger" id="footerLineBtn">加好友聯絡</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 宇森行銷 ADVOCAT</span>
+      <span>TAIPEI, TAIWAN</span>
+    </div>
+  </div>
+</footer>
+
+<div class="qr-modal" id="qrModal" aria-hidden="true">
+  <div class="qr-modal__backdrop" data-close></div>
+  <div class="qr-modal__box" role="dialog" aria-modal="true" aria-label="LINE 預約諮詢">
+    <button type="button" class="qr-modal__close" data-close aria-label="關閉視窗">&times;</button>
+    <img class="qr-modal__img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAsYAAALGCAIAAADJCsDiAAAWVUlEQVR4nO3cwY3j3BGFUbfReTgAx+GoHYcDcCT0dhaDh/b/bk1VUedsBy1RJKX5wMX9ep7nbwAAd/7efQAAwBtICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQMB33Uv/45//qnvxFv/9z7//8t92nY3zMZ+Pqu7z3hzVjbr33fiJbq7vWdf7nnXdkzO/g2dd9/PZxjM5U9130FMKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgABJAQAESAoAIODreZ6il565oHc2c23wzOpfysx78mzmVZi56Vln5rnq2mydqe5MzjwbXcfsKQUAECApAIAASQEABEgKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQ8N19AL+3cfetbq1s5jpb3d5c3ebj+9YGZ26nzrwKdbrO1dnG9dtPW7G8MfPzekoBAARICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAIAASQEABAxdz3yfmw21rv21uhW8G+9bKe3ai5y5vvdp26kbr37dea77nZx5t7+PpxQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAiQFABAgPXMP+RmUc76Xup9z7r2E7t03Tl1q6wz909nHvNZ1xLlxtVdfuUpBQAQICkAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAwdD3zfVtmN4uBXdua77sKZ3V7oDfvW3f1Ny4VztyKPR/VzKtw1rWN+75l1U/7FfWUAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAhoW8/sWsHrMnMh8dOWGTf+bRfXN2XmfTVzz3fmMd+88qfxlAIACJAUAECApAAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIKFzPnLkJ2GXjwtrMLcKz923zdX2PZr7vxuvbtcvZZeb36MbM8zyTpxQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAiQFABAQOF65sy9uRvnY75ZWDt/3vedybO6zztze/FG3V33Pp+2cdn1iWYuYN6Y+U2ZeSY9pQAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQICkAAACCtcz67bq3rfd1nWuzmbuCXYt2dUdc9092fVNqVsanfmr0vW+N698NnMvcuZRda2ydt0bZ55SAAABkgIACJAUAECApAAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGF65ld214bVw7P6jYQu/Yx3/e+M++cmfuYZzPP1aeZubta98ozf5Fmbj2feUoBAARICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAIAASQEABBSuZ9ap24us216cuYPWtTV51nUVurY1zzauSdYd88yrf/PKG5co68xcKO56367/6W54SgEABEgKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgABJAQAEtK1n3qx3bVwcm7lkd7MYOHNd8cbMNbqZ53nm7uqN9327zzZeo7ONv94z/7e64SkFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAEPD1PE/LG89c/roxc42ubtntRtf24szt1LOurdiNZt7tdWbekzdmflO6dP0S3vCUAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAj47nrj9+0n+kQp71vB27hiWXfMG6/RWdc9ufHbXaduSXbmgu3M75GnFABAgKQAAAIkBQAQICkAgABJAQAESAoAIEBSAAABkgIACJAUAEBA4Xrmxl2wugW9mepW/zYuYDrm+TauHHZ9y842nsmbV555Bet0HbOnFABAgKQAAAIkBQAQICkAgABJAQAESAoAIEBSAAABkgIACJAUAEDA1/M83cfwG3VLlHXLbje6tuo2roXO/Lx1a3RdK7Qb12C7dgxnLgXPvIIztzW7/l943/qtpxQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAiQFABAQOF65vvWFTfur511bdXdmLmAufHz3rzvxu/Cxl+km1c+c2/8/H03blx2HZWnFABAgKQAAAIkBQAQICkAgABJAQAESAoAIEBSAAABkgIACJAUAEBA4Xpmna4VvBtdC3pd23xnM7cmN5p559zoWiq0+fhzM8/zzN/YmXdOHU8pAIAASQEABEgKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgIDvrjeeuYBZtwp3o2t/beby5tnM++rGp+2B1qlb3uy6RnXvO/P7O3PFsusqzPyt85QCAAiQFABAgKQAAAIkBQAQICkAgABJAQAESAoAIEBSAAABkgIACPh6nqfljbvWyuret2vLrO5sdH3emXuRM+/YjVf/0+6r9y1Cdr3yxrv9bOb/ZTc8pQAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQICkAAACCtczu9Ykz2aulXVtxp1tXNDr+tsbM1fw6nRtEW78LtTZ+P29MfP7e7bxrvOUAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAhoW8/cuGNYt2K5cR+z62x03RtnXVuxM6/CTDPvjZlX8H2/sXU2nqs6nlIAAAGSAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAYXrmXU+bTPufXtzdWZuPtYdlTv256888zzfmPnLMHNluO59N25c1vGUAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAgYup75vu02O3epv60z80zeqLsKlij/zCt33RtnM1doZ/q0c+UpBQAQICkAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAwdD1zpo1LdjP3E+u8b+H0xsYN0xszz/PZzLuu7urPvEbvuwpd325PKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAICA7+4D+Cvet3S20cZltzozd0i7zvPMZdUbXffkp13BjRu1Z++7RmeeUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgABJAQAESAoAIEBSAAABX8/zFL101xJl3ftu3Hx83zGfvW/lcOZW7FnX92jj5uNZ16/ZzSvfqFuh3fgd3HgFPaUAAAIkBQAQICkAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAtrWM2fuoJ3N3PWbeTY2rnbemLlEefPKXWYuFd7oWkisY6P2539bZ+YvsKcUAECApAAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQEDhemYdy4y/6lr9O9u4+fi+bb6N98aNmed55lHdmPlNuTFz63kjTykAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAgML1zK7NuPfp2m7rWpR739X/tM97o+6OrXvfG13f3xsb1yRnfss2bqeeeUoBAARICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAIAASQEABHx3H8DvdW0+3qjbi3zfPuaNmXtzde+78RrdnI2Z24tnM++6um9K19+e3ZzJmd+FmXf7macUAECApAAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQMDQ9cwuG3cqb963S915nrk3d/N56+6Ns65rNHNdceP3d+Oi642N34WZd/sNTykAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAgLb1zJmrjjO3F+uOauZO5cxtvrObo/q070LXYuDMdcW6ZcYudaudN2Ye1Y2Z95WnFABAgKQAAAIkBQAQICkAgABJAQAESAoAIEBSAAABkgIACJAUAEBA23rmjY1LhTdrZXW7bxt3Kt93NrqOauZ3YeZRnc3c5dz4vmd1R7VxwXbmMXtKAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAAEkBAAQUrmdu3DLbuEbXtbC28X1nHtWnvXLd39688sb905k2HnOdmXddHU8pAIAASQEABEgKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgICv53mKXrprfe9G187dzNXOjXuCM++cs407pHW6vgtnM4/qxsxPNPP72/WLtPFMekoBAARICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAIAASQEABBSuZ57ZjPu5uv21rleeea66zDwbM1c7N+7Mzvy8Xbp++c/e9/9C133lKQUAECApAIAASQEABEgKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQ8HHrmTdmrpV92g6pHcNfve+uc19td3NvbLwKM3eEz6xnAgCjSQoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAAEkBAASsXM/sWjrjVzOvYJ26Fbyus/G+pcKzjZ/3rGu3ceYv8KedjZn/l3lKAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAAEkBAAR8dx9A3sY9so3HPNPMhcTz337act/N33ad57Ouc7VR3S/SzSv7bU/xlAIACJAUAECApAAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAI+Hqep/sY/m9dK3jvU7fb2LX65wr+XNdyn2P+M+97Y+Z57vrNmflbd6Pud9JTCgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACCgcD1z5t7cp63CzVzum7lxWXf1b973xsa1wZn3xtnMb+jMO3bjUX3aL+ENTykAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAgML1zLO6PbIbG7cmu9ZCXcGfe99m68zVv5kbtV2vbJfzz7zvRnVX0FMKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgABJAQAESAoAIKBwPbNrj8yS3c//9sanbfOdzTzmmUdVp2vT833XaOM66o2Zv2Yb1289pQAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQICkAAACvrveeOby180r132iuqM6u9mqm7muWGfmzt3MtcEbdZ+o7ip0nauZu41dulaVz953nj2lAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAiQFABAgKQAAAK+nudpeeOZu34zt8xmLo3O3Hzc+Hlv1J2rrm2+mWfy046q65ew7rdu5tbkzN/2G55SAAABkgIACJAUAECApAAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGF65kb18pmmrmgV6drQa9r8fPs067vWdfV37joWmfjt2zmVdh41515SgEABEgKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgABJAQAEfHe98cylwo3bfGd1S3Ybz8b7dhs3/m3XJmDXnuDM7+DNK9f9bdcv4Y2ZvypdPKUAAAIkBQAQICkAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAr6e5+k+ht+o25vb+Mp177txUW6m9905dWauWHbZeH03HvNZ1z1Zp+tXxVMKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgABJAQAESAoAIOC77qU37lTebLfd7FTW/e3Z+475zNJoSte56roKXb8MN6/cdV/NPFd1Zn7erj1QTykAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAgML1zI26FsdmrsKdzdzW7Fr9m7lieTZzS3TjYmDXGuzZxmvUdU/W/SJ1vW/XJ/KUAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAj4ep6n5Y1nrg3OXO6rO1cbNy5nLpzOXLHsukYzbbxGXWuSM79lZ5/2izSTpxQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAiQFABAwHf3Afze+3bQuhYwu165a3ux7urP3BOc+U3Z+B28ufo3n7fu+m7UdZ7rfNr+qacUAECApAAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQMDX8zzdx/AbG3f9Zq7gzdxePOs6zxsXTrvuuq6rUHdvzPz+ns38Lmy862507XLOvCc9pQAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQICkAAACvute+mbprGsBc6a6dbaZK6U3Zu7rnXXdzzOXZDfeV2cz77qzmfdV3fue3RzVp22JekoBAARICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAIAASQEABHw9z9PyxjOX+zZu5G3cqpt5rmbeV5+m6yps3Ljs+kRd9/PMbc2ZrGcCAItJCgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAIAASQEABLStZ77PxnW2ri3RmRuItghTZi66ztzWfN+m542Zvzk3uj7RzSvf8JQCAAiQFABAgKQAAAIkBQAQICkAgABJAQAESAoAIEBSAAABkgIACPiue+mNa5Jn58WxjXuRN27et+5vu+66m2tUtxd5Y+baYN2Z7LqvZp7JjYuuG78LM6/CDU8pAIAASQEABEgKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgIDC9cyzrs3Hs5u1so1bdTMXEs82LlFuVHf13/ddmLlve1Z3zBt/Cc9mLpzO5CkFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAEPD1PE/RS8/cUKtbwatbhJz5yjfvu9HMnbuZa4Ndur7dM7c1N367P+1+nnnn3PCUAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAj47j6AT3GzdLZxAXPmUuFZ3ee9cT6qmcd8NnN7cebG5cx1xY3HfOZMpnhKAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAAEkBAARYz/xoXbucN7r2Mbte+Wzjdmqdrvu5bsdw5newa/227m+7rtHGX+AzTykAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAgKHrmV1bhDfqjrlrUa5L15Kd1b+f/+vMLcKzjQunM39V6ty876f9Es7c1vSUAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAhoW8+cufx1o26dbeMqXN1+Ytcrd53nuu3F921c1h1V1wLmzG/3jfd9B2+Oeeay6g1PKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAICAr+d5uo8BAFjPUwoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAv4HxkIYRsdruCQAAAAASUVORK5CYII=" alt="LINE 官方帳號 QR Code">
+    <p class="qr-modal__caption"><b>掃描加 LINE 好友</b>預約諮詢，我們會盡快與您聯繫</p>
+  </div>
+</div>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a, button').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // count-up animation for stat numbers ("數字動起來")
+  function animateCount(el) {
+    const target = el.textContent.trim();
+    const numRegex = /[\d.]+/g;
+    const matches = target.match(numRegex);
+    if (!matches) return;
+    const numbers = matches.map(Number);
+    const duration = 1300;
+    const start = performance.now();
+    function frame(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      let i = 0;
+      el.textContent = target.replace(numRegex, (m) => {
+        const val = numbers[i++] * eased;
+        return m.includes('.') ? val.toFixed(1) : Math.round(val).toString();
+      });
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // scroll reveal (fade/slide + scale-in headlines + ring-stat count-up)
+  const revealEls = document.querySelectorAll('.reveal, .scale-in');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        if (entry.target.classList.contains('ring-stat')) {
+          const num = entry.target.querySelector('.ring-stat__num');
+          if (num) animateCount(num);
+        }
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // QR modal ("預約諮詢" / 聯絡 / 加好友聯絡 — all open the LINE QR)
+  const qrModal = document.getElementById('qrModal');
+  function openQrModal() {
+    qrModal.classList.add('is-open');
+    qrModal.setAttribute('aria-hidden', 'false');
+  }
+  function closeQrModal() {
+    qrModal.classList.remove('is-open');
+    qrModal.setAttribute('aria-hidden', 'true');
+  }
+  ['bookBtn', 'navContactBtn', 'footerLineBtn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', openQrModal);
+  });
+  qrModal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeQrModal));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && qrModal.classList.contains('is-open')) closeQrModal();
+  });
+</script>
+</body>
+</html>
